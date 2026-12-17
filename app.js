@@ -419,11 +419,11 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  $('.nav-item').forEach((link) => {
+  $$('.nav-item').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       const label = $('span', link)?.textContent.trim() || 'Início';
-      $('.nav-item').forEach((item) => {
+      $$('.nav-item').forEach((item) => {
         item.classList.toggle('active', item === link);
         if (item === link) item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
