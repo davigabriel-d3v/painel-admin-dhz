@@ -63,7 +63,7 @@ button { cursor: default; }
 .breadcrumb, .top-actions { display: flex; align-items: center; }
 .breadcrumb { gap: 14px; color: #6b6f68; }
 .icon-button { display: grid; place-items: center; width: 20px; height: 25px; padding: 0; border: 0; background: none; color: #747871; }
-.icon-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .breadcrumb-separator { width: 1px; height: 20px; background: #e5e7e3; }
 .current-page { font-size: 11px; font-weight: 500; }
 .top-actions { gap: 6px; }
