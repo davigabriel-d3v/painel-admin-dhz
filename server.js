@@ -9,9 +9,17 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+app.set('trust proxy', true);
+
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname, { index: 'index.html' }));
 
-app.get('/', (_req, res) => {
+app.get('/health', (_req, res) => {
+  res.status(200).json({ ok: true });
+});
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET') return next();
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
