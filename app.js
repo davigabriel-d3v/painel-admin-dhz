@@ -293,16 +293,41 @@
     });
   }
 
-  $('#menu-toggle').addEventListener('click', () => {
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      document.body.classList.toggle('mobile-menu-open');
-      return;
+  const menuToggle = $('#menu-toggle');
+  const getNavMode = () => {
+    if (window.matchMedia('(max-width: 640px)').matches) return 'mobile';
+    if (window.matchMedia('(max-width: 900px)').matches) return 'tablet';
+    return 'desktop';
+  };
+  let navMode = getNavMode();
+  const syncMenuExpanded = () => {
+    const expanded = navMode === 'mobile'
+      ? document.body.classList.contains('mobile-menu-open')
+      : navMode === 'tablet'
+        ? document.body.classList.contains('sidebar-expanded')
+        : !document.body.classList.contains('sidebar-collapsed');
+    menuToggle.setAttribute('aria-expanded', String(expanded));
+  };
+  const closeNavigation = () => {
+    document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+    syncMenuExpanded();
+  };
+  syncMenuExpanded();
+
+  menuToggle.addEventListener('click', () => {
+    if (navMode === 'mobile') document.body.classList.toggle('mobile-menu-open');
+    else if (navMode === 'tablet') document.body.classList.toggle('sidebar-expanded');
+    else document.body.classList.toggle('sidebar-collapsed');
+    syncMenuExpanded();
+  });
+
+  window.addEventListener('resize', () => {
+    const nextMode = getNavMode();
+    if (nextMode !== navMode) {
+      document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+      navMode = nextMode;
     }
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      document.body.classList.toggle('sidebar-expanded');
-      return;
-    }
-    document.body.classList.toggle('sidebar-collapsed');
+    syncMenuExpanded();
   });
 
   $$('.nav-item').forEach((link) => {
@@ -315,7 +340,7 @@
         else item.removeAttribute('aria-current');
       });
       $('.current-page').textContent = $('span', link)?.textContent.trim() || 'Início';
-      document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+      closeNavigation();
 
       if (target) {
         event.preventDefault();
@@ -376,10 +401,10 @@
   modal.addEventListener('click', (event) => {
     if (event.target === modal) closeModal();
   });
-  document.addEventListener('keydown', (event) => {
+    document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeModal();
-      document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+      closeNavigation();
     }
   });
 
@@ -391,6 +416,6 @@
   document.addEventListener('click', (event) => {
     if (!document.body.classList.contains('mobile-menu-open')) return;
     if (event.target.closest('.sidebar') || event.target.closest('.menu-toggle')) return;
-    document.body.classList.remove('mobile-menu-open');
+    closeNavigation();
   });
 })();

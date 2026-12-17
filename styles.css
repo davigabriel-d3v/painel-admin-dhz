@@ -374,6 +374,52 @@ body.modal-open { overflow: hidden; }
   .qr-demo { width: 120px; height: 120px; }
   .demo-toast { right: 12px; bottom: 78px; }
 }
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .nav-item { height: 42px; }
+  .progress-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .progress-card { min-height: 136px; grid-template-columns: 42px minmax(0,1fr); gap: 11px; padding: 13px; }
+  .progress-card:last-child { grid-column: 1 / -1; }
+  .progress-ring { width: 42px; height: 42px; }
+  .progress-ring::before { width: 34px; height: 34px; }
+  .progress-arrow { height: 34px; font-size: 9px; }
+}
+
+@media (max-width: 640px) {
+  .sidebar { height: calc(68px + env(safe-area-inset-bottom)); padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
+  .side-nav { gap: 2px; }
+  .nav-item { width: 44px; height: 44px; }
+  .main-column { margin: 0 0 calc(74px + env(safe-area-inset-bottom)); }
+  .topbar { height: 58px; padding: 0 12px; }
+  .icon-button { width: 40px; height: 40px; }
+  .hosting-status,.button { height: 38px; min-height: 38px; }
+  .catalog-actions button { height: 40px; gap: 5px; font-size: 9px; }
+  .progress-card { min-height: 122px; }
+  .demo-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body.mobile-menu-open .nav-item,body.mobile-menu-open .nav-item:nth-of-type(n+6) { height: 42px; }
+}
+
+@media (min-width: 481px) and (max-width: 640px) {
+  .catalog-topline { grid-template-columns: minmax(170px,.75fr) minmax(0,1.25fr); gap: 14px; }
+  .catalog-cover { height: auto; aspect-ratio: 188 / 99; }
+  .share-row { grid-template-columns: 68px minmax(0,1fr); }
+  .catalog-actions { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+  .catalog-actions button { height: 36px; gap: 4px; padding: 0 3px; font-size: 8px; }
+  .progress-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .progress-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 380px) {
+  .topbar { padding: 0 8px; }
+  .breadcrumb { gap: 0; }
+  .breadcrumb-separator,.current-page { display: none; }
+  .top-actions { gap: 4px; }
+  .hosting-status { width: auto; max-width: 132px; min-width: 0; flex: 0 1 auto; justify-content: flex-start; overflow: hidden; padding: 0 6px; }
+  .status-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .store-button { min-width: 75px; padding: 0 7px; }
+  .button { gap: 4px; padding: 0 7px; font-size: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .demo-modal { animation: none; }
   .demo-toast,.trail-meter i { transition: none; }
