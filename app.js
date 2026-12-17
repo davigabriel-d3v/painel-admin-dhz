@@ -167,7 +167,7 @@
     openModal({
       title: 'Prévia da loja',
       description: 'Uma vitrine de exemplo aberta dentro do painel. Nenhuma página externa foi acessada.',
-      content: `<article class="store-demo-card"><div class="store-demo-banner"><img src="./assets/images/reference-cover.png" alt="Capa de demonstração do catálogo" /></div><span class="demo-tag">VITRINE DE DEMONSTRAÇÃO</span><h3>Severo Moda Homem</h3><p>Moda masculina para todos os momentos.</p><div class="store-demo-products"><span>Novidades</span><span>Mais vendidos</span><span>Ver catálogo</span></div><button type="button" class="store-demo-cta" data-demo-feedback="A vitrine está sendo exibida apenas como demonstração.">Explorar produtos <b>→</b></button></article>`,
+      content: `<article class="store-demo-card"><div class="store-demo-banner"><img src="/assets/images/reference-cover.png" alt="Capa de demonstração do catálogo" /></div><span class="demo-tag">VITRINE DE DEMONSTRAÇÃO</span><h3>Severo Moda Homem</h3><p>Moda masculina para todos os momentos.</p><div class="store-demo-products"><span>Novidades</span><span>Mais vendidos</span><span>Ver catálogo</span></div><button type="button" class="store-demo-cta" data-demo-feedback="A vitrine está sendo exibida apenas como demonstração.">Explorar produtos <b>→</b></button></article>`,
       actions: [{ label: 'Voltar ao painel', primary: true, onClick: closeModal }]
     });
   }
