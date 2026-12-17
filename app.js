@@ -300,6 +300,7 @@
     return 'desktop';
   };
   let navMode = getNavMode();
+  let mobileMenuCloseTimer;
   const syncMenuExpanded = () => {
     const expanded = navMode === 'mobile'
       ? document.body.classList.contains('mobile-menu-open')
@@ -309,13 +310,30 @@
     menuToggle.setAttribute('aria-expanded', String(expanded));
   };
   const closeNavigation = () => {
-    document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+    window.clearTimeout(mobileMenuCloseTimer);
+    if (navMode === 'mobile' && document.body.classList.contains('mobile-menu-open')) {
+      document.body.classList.remove('mobile-menu-open');
+      document.body.classList.add('mobile-menu-closing');
+      syncMenuExpanded();
+      mobileMenuCloseTimer = window.setTimeout(() => {
+        document.body.classList.remove('mobile-menu-closing');
+      }, 180);
+      return;
+    }
+    document.body.classList.remove('mobile-menu-open', 'mobile-menu-closing', 'sidebar-expanded');
     syncMenuExpanded();
   };
   syncMenuExpanded();
 
   menuToggle.addEventListener('click', () => {
-    if (navMode === 'mobile') document.body.classList.toggle('mobile-menu-open');
+    if (navMode === 'mobile') {
+      if (document.body.classList.contains('mobile-menu-open')) closeNavigation();
+      else {
+        window.clearTimeout(mobileMenuCloseTimer);
+        document.body.classList.remove('mobile-menu-closing');
+        document.body.classList.add('mobile-menu-open');
+      }
+    }
     else if (navMode === 'tablet') document.body.classList.toggle('sidebar-expanded');
     else document.body.classList.toggle('sidebar-collapsed');
     syncMenuExpanded();
@@ -324,7 +342,8 @@
   window.addEventListener('resize', () => {
     const nextMode = getNavMode();
     if (nextMode !== navMode) {
-      document.body.classList.remove('mobile-menu-open', 'sidebar-expanded');
+      window.clearTimeout(mobileMenuCloseTimer);
+      document.body.classList.remove('mobile-menu-open', 'mobile-menu-closing', 'sidebar-expanded');
       navMode = nextMode;
     }
     syncMenuExpanded();

@@ -18,5 +18,6 @@ Criar a interface de um painel administrativo de catálogo de loja, seguindo de 
 - Todos os textos da interface em português brasileiro.
 - Dados-base são exemplos estáticos; sem autenticação, servidor de aplicação, banco de dados ou integrações.
 - Layout deve adaptar-se a telas a partir de 320 px e manter hierarquia, navegação, conteúdo e controles sem cortes em celular, tablet e desktop.
+- Expansão e recolhimento do menu devem ter animação suave e respeitar a preferência do sistema por movimento reduzido.
 - Ações podem alterar estado apenas em memória no navegador; não há gravação persistente nem efeitos no servidor.
 - Publicação, compartilhamento, exportação e integrações exibem simulações locais e nunca enviam conteúdo para serviços externos.

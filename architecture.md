@@ -18,7 +18,7 @@ Aplicação web estática, sem autenticação, API, servidor de produto ou banco
 
 **Interação:** links de navegação, atalhos e formulários respondem com estados locais, diálogos e avisos de demonstração. Ações que normalmente publicariam, compartilhariam ou exportariam dados nunca usam serviços externos; progresso alterado é temporário e se perde ao recarregar a página.
 
-**Animação:** sem animações automáticas; apenas transições curtas de hover em links e respeito à preferência de movimento reduzido do sistema.
+**Animação:** transições curtas em links e expansão/recolhimento da barra lateral, com entrada e saída suaves do menu móvel; desativar animações quando o sistema solicitar movimento reduzido.
 
 **Tipografia:** DM Sans para títulos e interface, com stack de sistema como fallback; títulos compactos e fortes, descrições menores em cinza suave e rótulos curtos.
 
