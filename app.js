@@ -349,28 +349,139 @@
     syncMenuExpanded();
   });
 
-  $$('.nav-item').forEach((link) => {
+  const homeContent = $('.dashboard-content');
+  const pageView = document.createElement('section');
+  pageView.id = 'section-page';
+  pageView.className = 'dashboard-content section-page';
+  pageView.hidden = true;
+  $('.main-column').append(pageView);
+
+  const pageData = {
+    'Métricas': {
+      eyebrow:'Desempenho da loja', title:'Métricas', description:'Acompanhe o movimento da sua vitrine e entenda o que merece atenção.',
+      body:`<div class="page-stat-grid">
+        <article class="page-stat"><span>Visitas no período</span><strong>1.284</strong><small class="trend up">↑ 12,8% em relação ao mês anterior</small></article>
+        <article class="page-stat"><span>Visualizações de produtos</span><strong>3.642</strong><small class="trend up">↑ 8,4% em relação ao mês anterior</small></article>
+        <article class="page-stat"><span>Cliques no WhatsApp</span><strong>186</strong><small class="trend up">↑ 5,2% em relação ao mês anterior</small></article>
+        <article class="page-stat"><span>Conversão estimada</span><strong>2,96%</strong><small class="trend neutral">• Dentro da média da loja</small></article>
+      </div>
+      <div class="page-grid-two"><article class="page-panel"><div class="panel-heading"><div><h2>Visitas ao longo do mês</h2><p>Volume diário de acessos à vitrine</p></div><span class="panel-chip">Últimos 30 dias</span></div><div class="metric-bars">${[38,52,45,68,56,74,62,84,71,92,66,78,58,88,73,96,82,68,91,76,100,85,72,94,81,65,89,77].map((v,i)=>`<div class="metric-bar-column"><i style="height:${v}%"></i><span>${i%4===0?i+1:''}</span></div>`).join('')}</div><div class="chart-legend"><i></i> Visitas registradas (dados ilustrativos)</div></article>
+      <article class="page-panel"><div class="panel-heading"><div><h2>Origem dos acessos</h2><p>Como as pessoas chegam à loja</p></div></div><div class="source-list"><div><span>WhatsApp</span><strong>48%</strong><i><b style="width:48%"></b></i></div><div><span>Instagram</span><strong>31%</strong><i><b style="width:31%"></b></i></div><div><span>Acesso direto</span><strong>14%</strong><i><b style="width:14%"></b></i></div><div><span>Outros</span><strong>7%</strong><i><b style="width:7%"></b></i></div></div></article></div>`
+    },
+    'Estoque': {
+      eyebrow:'Catálogo e disponibilidade',title:'Estoque',description:'Consulte os produtos cadastrados e identifique o que precisa de reposição.',
+      body:`<div class="page-toolbar"><label class="page-search"><span>⌕</span><input data-filter="stock-table" placeholder="Buscar produto ou SKU" /></label><button class="page-button primary" data-page-action="new-stock">＋ Adicionar produto</button></div>
+      <div class="page-stat-grid compact"><article class="page-stat"><span>Produtos cadastrados</span><strong>126</strong></article><article class="page-stat"><span>Disponíveis</span><strong>118</strong></article><article class="page-stat"><span>Estoque baixo</span><strong class="warning-text">4</strong></article><article class="page-stat"><span>Sem estoque</span><strong>4</strong></article></div>
+      <article class="page-panel table-panel"><div class="panel-heading"><div><h2>Produtos em estoque</h2><p>Posição ilustrativa do catálogo</p></div><span class="panel-chip">Atualizado agora</span></div><div class="table-scroll"><table class="data-table" id="stock-table"><thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Disponível</th><th>Status</th><th></th></tr></thead><tbody>
+      ${[['Camisa Oxford Slim','CAM-021','Camisas','18','Disponível'],['Calça chino bege','CAL-014','Calças','3','Estoque baixo'],['Polo clássica marinho','POL-008','Polos','12','Disponível'],['Jaqueta casual','JAQ-003','Jaquetas','0','Sem estoque'],['Bermuda sarja','BER-011','Bermudas','2','Estoque baixo'],['Camiseta básica premium','CAM-033','Camisetas','24','Disponível']].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} un.</td><td><span class="status-pill ${r[4]==='Disponível'?'success':r[4]==='Estoque baixo'?'warning':'muted'}">${r[4]}</span></td><td><button class="table-action" data-page-action="edit-stock">Editar</button></td></tr>`).join('')}
+      </tbody></table></div></article>`
+    },
+    'Vendas': {
+      eyebrow:'Pedidos e faturamento',title:'Vendas',description:'Visualize os pedidos recebidos e acompanhe a evolução das vendas da loja.',
+      body:`<div class="page-stat-grid"><article class="page-stat"><span>Vendas no mês</span><strong>R$ 8.420,00</strong><small class="trend up">↑ 9,6% no período</small></article><article class="page-stat"><span>Pedidos recebidos</span><strong>38</strong><small class="trend up">↑ 6 novos pedidos</small></article><article class="page-stat"><span>Ticket médio</span><strong>R$ 221,58</strong><small class="trend neutral">• Média do período</small></article><article class="page-stat"><span>Aguardando atendimento</span><strong>5</strong><small class="trend neutral">• Pedidos pendentes</small></article></div>
+      <div class="page-toolbar"><label class="page-search"><span>⌕</span><input data-filter="sales-table" placeholder="Buscar pedido ou cliente" /></label><select class="page-select" data-table-status="sales-table"><option value="">Todos os status</option><option>Pago</option><option>Aguardando</option><option>Enviado</option></select></div>
+      <article class="page-panel table-panel"><div class="panel-heading"><div><h2>Pedidos recentes</h2><p>Histórico de vendas demonstrativo</p></div><button class="page-button" data-page-action="export-sales">Exportar relatório</button></div><div class="table-scroll"><table class="data-table" id="sales-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${[['#DHZ-1048','Lucas Almeida','17/12/2026','R$ 289,90','Pago'],['#DHZ-1047','Mariana Costa','16/12/2026','R$ 159,90','Aguardando'],['#DHZ-1046','Pedro Santos','16/12/2026','R$ 349,80','Enviado'],['#DHZ-1045','Rafael Lima','15/12/2026','R$ 219,90','Pago'],['#DHZ-1044','Bruno Oliveira','14/12/2026','R$ 179,90','Aguardando']].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="status-pill ${r[4]==='Pago'?'success':r[4]==='Enviado'?'info':'warning'}">${r[4]}</span></td><td><button class="table-action" data-page-action="view-order">Detalhes</button></td></tr>`).join('')}</tbody></table></div></article>`
+    },
+    'Clientes': {
+      eyebrow:'Relacionamento',title:'Clientes',description:'Conheça quem compra na sua loja e mantenha seus contatos organizados.',
+      body:`<div class="page-stat-grid"><article class="page-stat"><span>Total de clientes</span><strong>342</strong></article><article class="page-stat"><span>Novos neste mês</span><strong>27</strong><small class="trend up">↑ 14% no período</small></article><article class="page-stat"><span>Clientes recorrentes</span><strong>86</strong></article><article class="page-stat"><span>Compraram recentemente</span><strong>54</strong></article></div>
+      <div class="page-toolbar"><label class="page-search"><span>⌕</span><input data-filter="clients-table" placeholder="Buscar nome, e-mail ou telefone" /></label><button class="page-button" data-page-action="export-clients">Exportar contatos</button></div>
+      <article class="page-panel table-panel"><div class="panel-heading"><div><h2>Base de clientes</h2><p>Contatos de exemplo para visualização</p></div></div><div class="table-scroll"><table class="data-table" id="clients-table"><thead><tr><th>Cliente</th><th>E-mail</th><th>Telefone</th><th>Pedidos</th><th>Última compra</th><th></th></tr></thead><tbody>${[['Lucas Almeida','lucas@email.com','(11) 99912-3456','4','17/12/2026'],['Mariana Costa','mariana@email.com','(11) 99876-5432','2','16/12/2026'],['Pedro Santos','pedro@email.com','(21) 99123-4567','7','16/12/2026'],['Rafael Lima','rafael@email.com','(31) 98765-4321','1','15/12/2026'],['Bruno Oliveira','bruno@email.com','(41) 99654-3210','3','14/12/2026']].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><button class="table-action" data-page-action="view-client">Ver perfil</button></td></tr>`).join('')}</tbody></table></div></article>`
+    },
+    'Dados do Negócio': {
+      eyebrow:'Identidade da loja',title:'Dados do Negócio',description:'Mantenha as informações principais que aparecem para quem visita sua loja.',
+      body:`<form class="page-panel settings-form" data-demo-form><div class="panel-heading"><div><h2>Informações comerciais</h2><p>Dados de identificação e contato</p></div><span class="status-pill success">7 de 7 preenchidos</span></div><div class="form-grid"><label>Nome da loja<input value="Severo Moda Homem" /></label><label>Categoria<select><option>Moda masculina</option><option>Moda feminina</option><option>Calçados</option></select></label><label class="span-two">Descrição da loja<textarea rows="3">Moda masculina para todos os momentos. Qualidade, estilo e praticidade para o seu dia a dia.</textarea></label><label>CNPJ<input value="12.345.678/0001-90" /></label><label>Telefone / WhatsApp<input value="(11) 99999-0000" /></label><label class="span-two">Endereço comercial<input value="Rua das Palmeiras, 120 — São Paulo, SP" /></label><label>E-mail de contato<input type="email" value="contato@severomodahomem.com.br" /></label><label>Horário de atendimento<input value="Seg. a sex., 9h às 18h" /></label></div><div class="form-footer"><span>Informações de demonstração; alterações não são persistidas.</span><button class="page-button primary" type="submit">Salvar alterações</button></div></form>`
+    },
+    'Personalizar visual': {
+      eyebrow:'Identidade visual',title:'Personalizar visual',description:'Ajuste a aparência da vitrine para refletir a identidade da sua marca.',
+      body:`<div class="page-grid-two"><article class="page-panel settings-form"><div class="panel-heading"><div><h2>Elementos da marca</h2><p>Logo, cores e apresentação</p></div></div><div class="brand-preview"><div class="brand-preview-mark">S</div><div><strong>Severo Moda Homem</strong><span>Prévia da identidade da loja</span></div></div><div class="form-grid single"><label>Nome exibido<input value="Severo Moda Homem" /></label><label>Cor principal<div class="color-field"><input type="color" value="#26352a" /><span>#26352A</span></div></label><label>Cor de destaque<div class="color-field"><input type="color" value="#d6f452" /><span>#D6F452</span></div></label><label>Estilo dos botões<select><option>Arredondado</option><option>Quadrado</option></select></label></div><button class="page-button primary" data-page-action="save-visual">Aplicar visualização</button></article><article class="page-panel"><div class="panel-heading"><div><h2>Prévia da vitrine</h2><p>Como a identidade pode aparecer</p></div><span class="panel-chip">Prévia</span></div><div class="visual-store-preview"><div class="visual-preview-header"><b>SEVERO</b><span>☰</span></div><div class="visual-preview-hero"><span>ESTILO PARA TODO DIA</span><strong>Vista sua melhor versão.</strong><small>Conheça a coleção</small></div><div class="visual-preview-products"><i></i><i></i><i></i></div></div></article></div>`
+    },
+    'Configurar Loja': {
+      eyebrow:'Operação da vitrine',title:'Configurar Loja',description:'Defina como a loja recebe pedidos, atende clientes e apresenta suas condições.',
+      body:`<div class="page-panel settings-form"><div class="panel-heading"><div><h2>Preferências da loja</h2><p>Configurações de funcionamento</p></div><span class="panel-chip">3 de 9 configuradas</span></div><div class="setting-list">${[['Formas de pagamento','Pix, cartão e dinheiro','Ativo'],['Opções de entrega','Retirada e entrega local','Ativo'],['Endereço na web','severomodahomem.dhz.dev','Ativo'],['Busca de produtos','Permitir busca no catálogo','Configurar'],['Atendimento','Horários e canais de contato','Configurar'],['Política de troca','Prazos e condições','Configurar'],['Privacidade','Aviso de privacidade','Configurar'],['Notificações','Alertas de novos pedidos','Configurar'],['Revisão final','Conferir publicação da loja','Pendente']].map((r,i)=>`<div class="setting-row"><div class="setting-number">${String(i+1).padStart(2,'0')}</div><div><strong>${r[0]}</strong><span>${r[1]}</span></div><span class="status-pill ${r[2]==='Ativo'?'success':'muted'}">${r[2]}</span><button class="table-action" data-page-action="configure-setting">Configurar →</button></div>`).join('')}</div></div>`
+    },
+    'Indique e ganhe': {
+      eyebrow:'Programa de indicação',title:'Indique e ganhe',description:'Convide outras lojas para conhecer a plataforma e acompanhe suas indicações.',
+      body:`<div class="referral-hero"><div><span class="referral-kicker">PROGRAMA DE INDICAÇÃO</span><h2>Compartilhe. Indique. Cresça junto.</h2><p>Convide empreendedores para conhecer a plataforma. Esta área é uma prévia do programa.</p><button class="page-button primary" data-page-action="copy-referral">Copiar meu link</button></div><div class="referral-gift">✳</div></div><div class="page-stat-grid"><article class="page-stat"><span>Convites enviados</span><strong>12</strong></article><article class="page-stat"><span>Cadastros realizados</span><strong>3</strong></article><article class="page-stat"><span>Indicações qualificadas</span><strong>2</strong></article><article class="page-stat"><span>Recompensas disponíveis</span><strong>1</strong></article></div><article class="page-panel"><div class="panel-heading"><div><h2>Suas indicações</h2><p>Acompanhamento ilustrativo</p></div></div><div class="referral-steps"><div><i>1</i><strong>Compartilhe seu convite</strong><span>Envie seu link para outros lojistas.</span></div><div><i>2</i><strong>Seu indicado se cadastra</strong><span>Acompanhe o cadastro pela plataforma.</span></div><div><i>3</i><strong>Acompanhe sua recompensa</strong><span>Consulte as condições do programa.</span></div></div></article>`
+    },
+    'Ajuda': {
+      eyebrow:'Central de suporte',title:'Ajuda',description:'Encontre orientações para configurar sua loja e aproveitar os recursos do catálogo.',
+      body:`<div class="help-search"><span>⌕</span><input placeholder="Como podemos ajudar?" data-help-search /></div><div class="page-grid-two"><article class="page-panel"><div class="panel-heading"><div><h2>Perguntas frequentes</h2><p>Respostas rápidas para começar</p></div></div><div class="faq-list">${[['Como cadastrar um produto?','Acesse Estoque e use a opção de adicionar produto. Preencha nome, categoria, preço e disponibilidade.'],['Como compartilhar meu catálogo?','Na página Início, copie o endereço da loja ou use a opção de compartilhamento para preparar uma mensagem.'],['Como alterar as informações da loja?','Abra Dados do Negócio, atualize os campos e revise as informações antes de publicar.'],['Como personalizar a vitrine?','Acesse Personalizar visual para ajustar cores, marca e apresentação da página inicial.'],['Como acompanhar os pedidos?','Use a seção Vendas para consultar os pedidos e seus respectivos status.']].map((r,i)=>`<details class="faq-item" data-faq><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('')}</div></article><article class="page-panel contact-panel"><div class="panel-heading"><div><h2>Precisa de atendimento?</h2><p>Consulte os canais disponíveis</p></div></div><div class="contact-option"><span>✉</span><div><strong>E-mail de suporte</strong><small>suporte@dhz.dev</small></div></div><div class="contact-option"><span>◷</span><div><strong>Horário de atendimento</strong><small>Segunda a sexta, das 9h às 18h</small></div></div><p class="demo-note">Canais ilustrativos; nenhum contato será iniciado por esta demonstração.</p></article></div>`
+    }
+  };
+
+  function renderPage(label) {
+    const data = pageData[label];
+    if (!data) return;
+    homeContent.hidden = true;
+    pageView.hidden = false;
+    pageView.innerHTML = `<div class="section-page-heading"><div><span class="page-eyebrow">${data.eyebrow}</span><h1>${data.title}</h1><p>${data.description}</p></div><span class="demo-mode-label">MODO DEMONSTRAÇÃO</span></div>${data.body}<p class="page-disclaimer">Os dados desta tela são ilustrativos. Nenhuma alteração é enviada ou salva em um sistema externo.</p>`;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  $('.nav-item').forEach((link) => {
     link.addEventListener('click', (event) => {
-      const id = link.getAttribute('href')?.slice(1);
-      const target = id && document.getElementById(id);
-      $$('.nav-item').forEach((item) => {
+      event.preventDefault();
+      const label = $('span', link)?.textContent.trim() || 'Início';
+      $('.nav-item').forEach((item) => {
         item.classList.toggle('active', item === link);
         if (item === link) item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
       });
-      $('.current-page').textContent = $('span', link)?.textContent.trim() || 'Início';
+      $('.current-page').textContent = label;
       closeNavigation();
-
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', `#${id}`);
-        return;
+      if (label === 'Início') {
+        pageView.hidden = true;
+        homeContent.hidden = false;
+        history.replaceState(null, '', '#inicio');
+        window.scrollTo({top:0,behavior:'smooth'});
+      } else {
+        renderPage(label);
+        history.replaceState(null, '', '#' + link.getAttribute('href').slice(1));
       }
-
-      event.preventDefault();
-      showSectionDemo($('span', link)?.textContent.trim() || 'Demonstração');
     });
+  });
+
+  pageView.addEventListener('submit', (event) => {
+    if (!event.target.matches('[data-demo-form]')) return;
+    event.preventDefault();
+    showToast('Alterações simuladas. Nenhum dado foi persistido.');
+  });
+  pageView.addEventListener('input', (event) => {
+    const targetId = event.target.dataset.filter;
+    if (targetId) {
+      const query = event.target.value.toLocaleLowerCase('pt-BR');
+      const table = document.getElementById(targetId);
+      table?.querySelectorAll('tbody tr').forEach(row => row.hidden = !row.textContent.toLocaleLowerCase('pt-BR').includes(query));
+    }
+    if (event.target.matches('[data-help-search]')) {
+      const query = event.target.value.toLocaleLowerCase('pt-BR');
+      pageView.querySelectorAll('[data-faq]').forEach(item => item.hidden = !item.textContent.toLocaleLowerCase('pt-BR').includes(query));
+    }
+  });
+  pageView.addEventListener('change', (event) => {
+    const tableId = event.target.dataset.tableStatus;
+    if (tableId) {
+      const status = event.target.value;
+      document.getElementById(tableId)?.querySelectorAll('tbody tr').forEach(row => row.hidden = !!status && !row.textContent.includes(status));
+    }
+  });
+  pageView.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page-action]');
+    if (!button) return;
+    const action = button.dataset.pageAction;
+    const messages = {
+      'new-stock':'O formulário de cadastro de produto será conectado na próxima etapa.',
+      'edit-stock':'Edição de produto disponível apenas como demonstração.',
+      'view-order':'Detalhes do pedido exibidos em modo demonstrativo.',
+      'view-client':'Perfil do cliente exibido em modo demonstrativo.',
+      'export-sales':'Relatório de vendas preparado apenas para demonstração.',
+      'export-clients':'Exportação de contatos simulada.',
+      'save-visual':'Prévia visual aplicada nesta sessão.',
+      'configure-setting':'Configuração aberta em modo demonstrativo.',
+      'copy-referral':'Link de indicação copiado apenas na demonstração.'
+    };
+    showToast(messages[action] || 'Ação disponível apenas em modo demonstração.');
   });
 
   $('.hosting-status').addEventListener('click', () => openModal({
