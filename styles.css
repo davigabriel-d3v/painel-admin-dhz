@@ -70,7 +70,8 @@ button { cursor: default; }
 .button { height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 11px; border: 1px solid #e6e8e3; border-radius: 7px; background: white; color: #5c6158; font-size: 10px; font-weight: 500; white-space: nowrap; }
 .button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hosting-status { width: 151px; height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid #e6dfc9; border-radius: 7px; background: #f8f5e9; color: #77704d; font-size: 9px; white-space: nowrap; }
-.status-icon { display: grid; place-items: center; width: 13px; height: 13px; border: 1px solid #a59d71; border-radius: 50%; line-height: 1; font-size: 11px; }
+.status-icon { display: grid; place-items: center; width: 13px; height: 13px; flex: 0 0 13px; }
+.status-icon svg { display: block; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .publish-button { min-width: 90px; color: #f4f4f2; background: #a5a6a3; border-color: #a5a6a3; }
 .publish-button svg { opacity: .6; }
 .store-button { min-width: 89px; color: #292d25; }
