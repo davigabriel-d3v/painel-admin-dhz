@@ -1,0 +1,31 @@
+# Arquitetura e direção visual
+
+## Escopo técnico
+
+Aplicação web estática, sem autenticação, API, servidor de produto ou banco de dados. A tela é entregue por `index.html` e `styles.css`; os dados exibidos são exemplos fixos. O ambiente de desenvolvimento serve os arquivos por HTTP na porta 3000 para a prévia. `manus-routes.json` registra a rota única `/`.
+
+## Direção visual aprovada
+
+**Movimento:** painel de comércio digital escuro/sofisticado, guiado pela referência fornecida e pelo Blueprint confirmado.
+
+**Princípios:** navegação sempre identificável; alto contraste entre a área operacional clara e a barra lateral escura; verde-limão reservado para destaque e progresso; conteúdo resumido em blocos legíveis e densos.
+
+**Filosofia de cor:** carvão e grafite dão estrutura e fazem a identidade da loja parecer premium; superfícies brancas deixam a leitura das tarefas mais clara; oliva e verde-limão assinalam estado, conclusão e próximas ações.
+
+**Layout:** barra lateral persistente e estreita, cabeçalho horizontal de contexto e uma coluna principal de largura fluida, começando por boas-vindas, resumo compartilhável do catálogo e trilhas de configuração.
+
+**Elementos de assinatura:** marca circular B na navegação; banner carvão com painel de catálogo em perspectiva; cartões escuros do catálogo com contornos discretos e pequenos acentos verde-limão.
+
+**Interação:** a interface comunica estados por cor, rótulo e hierarquia. Controles são apenas visuais e permanecem sem comportamento de produto, conforme solicitado.
+
+**Animação:** sem animações automáticas; apenas transições curtas de hover em links e respeito à preferência de movimento reduzido do sistema.
+
+**Tipografia:** DM Sans para títulos e interface, com stack de sistema como fallback; títulos compactos e fortes, descrições menores em cinza suave e rótulos curtos.
+
+**Essência da marca:** um painel direto para organizar e divulgar a vitrine digital; personalidade sóbria, prática e moderna.
+
+**Voz:** mensagens claras e orientadas à próxima etapa. Exemplos: “A sua loja, do link de divulgação ao que ainda falta ajustar.” e “Três trilhas para deixar tudo pronto.”
+
+**Marca visual:** símbolo circular com a letra B geométrica, acompanhado pelo wordmark textual Bcommercy.
+
+**Cor de assinatura:** verde-limão `#D6F452`.
