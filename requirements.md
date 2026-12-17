@@ -6,7 +6,7 @@ Criar a interface de um painel administrativo de catálogo de loja, seguindo de 
 
 ## Conteúdo visual
 
-- Barra lateral escura com identidade da loja, navegação administrativa, trilhas, ajuda e resumo da conta.
+- Barra lateral escura com identidade da loja, navegação administrativa, trilhas, ajuda e resumo da conta; separar visualmente “Indique e ganhe” de “Ajuda”.
 - Cabeçalho com status da hospedagem e ações visuais de publicação e visualização da loja.
 - Banner de boas-vindas ao catálogo da Bcommercy.
 - Cartão de resumo do catálogo “Severo Moda Homem”, com capa, URL e controles visuais de copiar, WhatsApp, QR Code e exportação.
