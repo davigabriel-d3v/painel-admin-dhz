@@ -176,7 +176,7 @@
     openModal({
       title: 'Compartilhar catálogo',
       description: 'Mensagem de exemplo pronta para uma prévia. Nada será enviado pelo WhatsApp.',
-      content: '<div class="share-demo-message"><strong>Severo Moda Homem</strong><p>Confira o catálogo da nossa loja e conheça as novidades.</p><span>https://severomodahomem.catalogobcommercy.com.br/</span></div><p class="demo-note">Este botão não abre o WhatsApp nem envia mensagens.</p>',
+      content: '<div class="share-demo-message"><strong>Severo Moda Homem</strong><p>Confira o catálogo da nossa loja e conheça as novidades.</p><span>https://severomodahomem.dhz.dev/</span></div><p class="demo-note">Este botão não abre o WhatsApp nem envia mensagens.</p>',
       actions: [{
         label: 'Simular compartilhamento',
         primary: true,
