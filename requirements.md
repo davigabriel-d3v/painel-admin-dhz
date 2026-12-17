@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Criar somente a interface visual de um painel administrativo de catálogo de loja, inspirado na imagem enviada e no Blueprint confirmado. Os botões e fluxos não precisam funcionar; não adicionar funcionalidades de produto.
+Criar somente a interface visual de um painel administrativo de catálogo de loja, seguindo de perto a imagem enviada e o Blueprint confirmado. Reutilizar os recortes da própria referência quando isso ajudar a manter a aparência. Os botões e fluxos não precisam funcionar; não adicionar funcionalidades de produto.
 
 ## Conteúdo visual
 
@@ -11,6 +11,7 @@ Criar somente a interface visual de um painel administrativo de catálogo de loj
 - Banner de boas-vindas ao catálogo da Bcommercy.
 - Cartão de resumo do catálogo “Severo Moda Homem”, com capa, URL e controles visuais de copiar, WhatsApp, QR Code e exportação.
 - Três cartões de progresso: Dados do Negócio (7/7), Personalizar visual (8/10) e Configurar Loja (3/9).
+- Manter o alinhamento, a escala e a composição visual da referência no tamanho de tela apresentado.
 
 ## Limites e qualidade
 
