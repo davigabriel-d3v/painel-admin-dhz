@@ -50,16 +50,16 @@
     <div class="main-column" id="inicio">
       <header class="topbar">
         <div class="breadcrumb">
-          <button class="icon-button menu-toggle" aria-label="Menu">
+          <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="7" height="6"/><rect x="13" y="5" width="7" height="6"/><rect x="4" y="13" width="7" height="6"/><rect x="13" y="13" width="7" height="6"/></svg>
           </button>
           <span class="breadcrumb-separator"></span>
           <span class="current-page">Início</span>
         </div>
         <div class="top-actions">
-          <span class="hosting-status"><span class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span> Hospedagem em aberto</span>
-          <button class="button publish-button" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 4 16.29"/></svg>Publicar</button>
-          <button class="button store-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2-6H5l-2 6Z"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/><path d="M3 10h18"/></svg>Ver loja</button>
+          <button type="button" class="hosting-status" aria-label="Informações da hospedagem"><span class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span> Hospedagem em aberto</button>
+          <button type="button" class="button publish-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 4 16.29"/></svg>Publicar</button>
+          <button type="button" class="button store-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2-6H5l-2 6Z"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/><path d="M3 10h18"/></svg>Ver loja</button>
         </div>
       </header>
 
@@ -97,24 +97,24 @@
 
         <section class="catalog-card" aria-label="Resumo do catálogo da loja">
           <div class="catalog-topline">
-            <div class="catalog-cover" role="img" aria-label="Capa do catálogo Severo Moda Homem">
+            <div class="catalog-cover" role="button" tabindex="0" aria-label="Editar capa do catálogo Severo Moda Homem">
               <img class="catalog-cover-image" src="./assets/images/reference-cover.png" alt="" />
             </div>
             <div class="catalog-info">
               <h2>Severo Moda Homem</h2>
               <p>Imagem que o WhatsApp mostra ao compartilhar o link</p>
               <div class="share-row">
-                <button class="copy-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M15 8V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copiar</button>
+                <button type="button" class="copy-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M15 8V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copiar</button>
                 <span class="catalog-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"/></svg>https://severomodahomem.catalogobcommercy.com.br/</span>
-                <button class="whatsapp-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 11.8a8.3 8.3 0 0 1-12.2 7.3L4 20l1-4a8.3 8.3 0 1 1 15.3-4.2Z"/><path d="M9 8.5c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.8 1.8c.1.2.1.4 0 .5l-.5.7c-.2.2-.3.4-.1.7.2.4.8 1.2 1.7 1.8 1 .6 1.3.7 1.6.5l.8-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.5.2.5.4 0 .2-.1 1.2-.8 1.7-.6.5-1.4.7-2.2.5-.8-.2-1.8-.6-3.1-1.4-1.3-.9-2.2-2-2.8-2.8-.5-.8-.9-1.8-.9-2.5s.4-1.3.7-1.5Z"/></svg>Enviar no WhatsApp</button>
+                <button type="button" class="whatsapp-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 11.8a8.3 8.3 0 0 1-12.2 7.3L4 20l1-4a8.3 8.3 0 1 1 15.3-4.2Z"/><path d="M9 8.5c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.8 1.8c.1.2.1.4 0 .5l-.5.7c-.2.2-.3.4-.1.7.2.4.8 1.2 1.7 1.8 1 .6 1.3.7 1.6.5l.8-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.5.2.5.4 0 .2-.1 1.2-.8 1.7-.6.5-1.4.7-2.2.5-.8-.2-1.8-.6-3.1-1.4-1.3-.9-2.2-2-2.8-2.8-.5-.8-.9-1.8-.9-2.5s.4-1.3.7-1.5Z"/></svg>Enviar no WhatsApp</button>
               </div>
             </div>
           </div>
           <div class="catalog-actions">
-            <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>Abrir QR Code <small>▦</small></button>
-            <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em PDF <small>▧</small></button>
-            <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em CSV <small>▤</small></button>
-            <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em XLSX <small>▧</small></button>
+            <button type="button" data-action="qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>Abrir QR Code <small>▦</small></button>
+            <button type="button" data-export="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em PDF <small>▧</small></button>
+            <button type="button" data-export="csv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em CSV <small>▤</small></button>
+            <button type="button" data-export="xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Baixar em XLSX <small>▧</small></button>
           </div>
         </section>
 
@@ -129,7 +129,7 @@
               <div class="progress-content">
                 <h3>Dados do Negócio</h3>
                 <p>Tudo preenchido. Quem chega na sua loja encontra tudo.</p>
-                <div class="progress-foot"><span class="complete-label"><i></i>Trilha completa</span><span class="review-link">Rever</span></div>
+                <div class="progress-foot"><span class="complete-label"><i></i>Trilha completa</span><button type="button" class="review-link" data-trail="dados-do-negocio">Rever</button></div>
               </div>
             </article>
             <article class="progress-card" id="personalizar-visual">
@@ -137,7 +137,7 @@
               <div class="progress-content">
                 <h3>Personalizar visual</h3>
                 <p>A cara da sua loja: logo, cores, banner e página inicial.</p>
-                <div class="progress-foot"><span class="progress-note">Quase lá</span><span class="progress-arrow">Continuar: Destaques da home <b>→</b></span></div>
+                <div class="progress-foot"><span class="progress-note">Quase lá</span><button type="button" class="progress-arrow" data-trail="personalizar-visual">Continuar: Destaques da home <b>→</b></button></div>
               </div>
             </article>
             <article class="progress-card" id="configurar-loja">
@@ -145,12 +145,24 @@
               <div class="progress-content">
                 <h3>Configurar Loja</h3>
                 <p>Pagamento, entrega, endereço na web, busca e quem atende a loja.</p>
-                <div class="progress-foot"><span class="progress-note">Em andamento</span><span class="progress-arrow">Continuar: Checkout <b>→</b></span></div>
+                <div class="progress-foot"><span class="progress-note">Em andamento</span><button type="button" class="progress-arrow" data-trail="configurar-loja">Continuar: Checkout <b>→</b></button></div>
               </div>
             </article>
           </div>
         </section>
       </main>
     </div>
+    <div class="demo-modal-backdrop" id="demo-modal" hidden>
+      <section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+        <button type="button" class="modal-close" aria-label="Fechar">×</button>
+        <span class="modal-kicker">DEMONSTRAÇÃO INTERATIVA</span>
+        <h2 id="modal-title">Painel de demonstração</h2>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-content" id="modal-content"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </section>
+    </div>
+    <div class="demo-toast" id="demo-toast" role="status" aria-live="polite" hidden></div>
+    <script src="./app.js" defer></script>
   </body>
 </html>

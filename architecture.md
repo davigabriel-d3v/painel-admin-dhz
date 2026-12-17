@@ -2,7 +2,7 @@
 
 ## Escopo técnico
 
-Aplicação web estática, sem autenticação, API, servidor de produto ou banco de dados. A tela é entregue por `index.html` e `styles.css`; os dados exibidos são exemplos fixos. O ambiente de desenvolvimento serve os arquivos por HTTP na porta 3000 para a prévia. `manus-routes.json` registra a rota única `/`.
+Aplicação web estática, sem autenticação, API, servidor de produto ou banco de dados. A tela é entregue por `index.html`, `styles.css` e `app.js`; os dados exibidos são exemplos fixos. O JavaScript implementa apenas simulações em memória no navegador, sem persistência ou chamadas externas. O ambiente de desenvolvimento serve os arquivos por HTTP na porta 3000 para a prévia. `manus-routes.json` registra a rota única `/`.
 
 ## Direção visual aprovada
 
@@ -16,7 +16,7 @@ Aplicação web estática, sem autenticação, API, servidor de produto ou banco
 
 **Elementos de assinatura:** símbolo circular da marca na navegação; banner carvão e capa do catálogo aproveitam recortes da própria imagem de referência para preservar a composição; cartões escuros com contornos discretos e pequenos acentos verde-limão.
 
-**Interação:** a interface comunica estados por cor, rótulo e hierarquia. Controles são apenas visuais e permanecem sem comportamento de produto, conforme solicitado.
+**Interação:** links de navegação, atalhos e formulários respondem com estados locais, diálogos e avisos de demonstração. Ações que normalmente publicariam, compartilhariam ou exportariam dados nunca usam serviços externos; progresso alterado é temporário e se perde ao recarregar a página.
 
 **Animação:** sem animações automáticas; apenas transições curtas de hover em links e respeito à preferência de movimento reduzido do sistema.
 

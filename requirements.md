@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Criar somente a interface visual de um painel administrativo de catálogo de loja, seguindo de perto a imagem enviada e o Blueprint confirmado. Reutilizar os recortes da própria referência quando isso ajudar a manter a aparência. Os botões e fluxos não precisam funcionar; não adicionar funcionalidades de produto.
+Criar a interface de um painel administrativo de catálogo de loja, seguindo de perto a imagem enviada e o Blueprint confirmado. Reutilizar os recortes da própria referência quando isso ajudar a manter a aparência. Os controles devem responder como uma demonstração local, sem executar operações reais de produto.
 
 ## Conteúdo visual
 
@@ -16,6 +16,7 @@ Criar somente a interface visual de um painel administrativo de catálogo de loj
 ## Limites e qualidade
 
 - Todos os textos da interface em português brasileiro.
-- Dados são exemplos estáticos; sem autenticação, servidor de aplicação, banco de dados ou integrações.
+- Dados-base são exemplos estáticos; sem autenticação, servidor de aplicação, banco de dados ou integrações.
 - Layout deve adaptar-se a telas estreitas sem perder a hierarquia ou a navegação principal.
-- Navegação, ações, links de compartilhamento e exportação não executam operações reais.
+- Ações podem alterar estado apenas em memória no navegador; não há gravação persistente nem efeitos no servidor.
+- Publicação, compartilhamento, exportação e integrações exibem simulações locais e nunca enviam conteúdo para serviços externos.
