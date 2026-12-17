@@ -46,7 +46,7 @@ button { cursor: default; }
 .nav-label { padding: 1px 9px 5px; color: #777970; font-size: 9px; font-weight: 600; letter-spacing: .015em; }
 .nav-item { position: relative; display: flex; align-items: center; gap: 9px; height: 31px; padding: 0 9px; color: #c3c4bf; text-decoration: none; border-radius: 5px; font-size: 11px; font-weight: 500; transition: background-color .18s ease, color .18s ease; }
 .nav-item:hover { background: rgba(255,255,255,.045); color: #fff; }
-.nav-item svg { width: 13px; height: 13px; flex: 0 0 13px; stroke: currentColor; stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
+.nav-item svg { width: 16px; height: 16px; flex: 0 0 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 1; }
 .nav-item.active { color: #f5f6f1; background: linear-gradient(90deg, rgba(255,255,255,.095), rgba(255,255,255,.045)); box-shadow: inset 2px 0 #d7f46a; }
 .nav-item.active svg { color: #eef6cb; }
 .nav-divider { height: 1px; margin: 9px 5px 11px; background: rgba(255,255,255,.065); }
@@ -193,7 +193,7 @@ button { cursor: default; }
   .brand-copy,.nav-label,.nav-item span,.shop-account-copy,.root-badge { display: none; }
   .side-nav { width: 100%; padding-top: 11px; }
   .nav-item { justify-content: center; height: 36px; padding: 0; }
-  .nav-item svg { width: 16px; height: 16px; }
+  .nav-item svg { width: 16px; height: 16px; flex-basis: 16px; }
   .nav-divider { margin: 7px 7px 8px; }
   .sidebar-shop { justify-content: center; width: 100%; }
   .main-column { margin-left: 90px; }
@@ -356,7 +356,7 @@ body.modal-open { overflow: hidden; }
   body.sidebar-expanded .brand-copy,body.sidebar-expanded .nav-label,body.sidebar-expanded .nav-item span,body.sidebar-expanded .shop-account-copy,body.sidebar-expanded .root-badge { display: initial; }
   body.sidebar-expanded .side-nav { width: 100%; padding-top: 10px; }
   body.sidebar-expanded .nav-item { justify-content: flex-start; height: 31px; padding: 0 9px; }
-  body.sidebar-expanded .nav-item svg { width: 13px; height: 13px; }
+  body.sidebar-expanded .nav-item svg { width: 16px; height: 16px; flex-basis: 16px; }
   body.sidebar-expanded .sidebar-shop { justify-content: flex-start; width: auto; }
   body.sidebar-expanded .main-column { margin-left: 216px; }
 }

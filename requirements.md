@@ -11,7 +11,7 @@ Criar a interface de um painel administrativo de catálogo de loja, seguindo de 
 - Banner de boas-vindas ao catálogo da Bcommercy.
 - Cartão de resumo do catálogo “Severo Moda Homem”, com capa, URL e controles visuais de copiar, WhatsApp, QR Code e exportação.
 - Três cartões de progresso: Dados do Negócio (7/7), Personalizar visual (8/10) e Configurar Loja (3/9).
-- Manter o alinhamento, a escala e a composição visual da referência no tamanho de tela apresentado.
+- Manter o alinhamento e a composição visual da referência; ícones das seções devem ser nítidos e fáceis de identificar no computador.
 
 ## Limites e qualidade
 
